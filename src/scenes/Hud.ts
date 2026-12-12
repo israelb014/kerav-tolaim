@@ -113,7 +113,7 @@ export class HudScene extends Phaser.Scene {
 
   // ---------- weapon card ----------
   buildCard() {
-    const x = this.touch ? 205 : 90, y = this.touch ? 150 : H - 92;
+    const x = this.touch ? 215 : 90, y = this.touch ? 172 : H - 92;
     this.card = this.add.container(x, y);
     const bg = this.add.image(0, 0, canvasTex(this, 'wcard', 150, 168, (c) => {
       c.fillStyle = '#e5a933'; c.beginPath(); c.roundRect(4, 4, 142, 160, 16); c.fill();
@@ -126,7 +126,7 @@ export class HudScene extends Phaser.Scene {
     this.cardIcon = this.add.image(0, 8, 'fx', 'icon_bazooka').setScale(0.82);
     this.cardAmmo = this.add.text(48, 56, '∞', { fontFamily: FONT, fontSize: '24px', fontStyle: '900', color: '#ffffff', stroke: '#0a1a2b', strokeThickness: 4 }).setOrigin(0.5);
     this.card.add([bg, this.cardName, this.cardIcon, this.cardAmmo]);
-    this.card.setScale(this.touch ? 0.62 : 0.84);
+    this.card.setScale(this.touch ? 0.74 : 0.84);
     this.card.setSize(150, 168).setInteractive({ useHandCursor: true });
     this.card.on('pointerdown', () => { if (this.g.isHumanTurn() && this.g.phase === 'play') this.openMenu(); });
     // fuse

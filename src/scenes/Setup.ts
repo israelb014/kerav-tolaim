@@ -167,19 +167,18 @@ export class SetupScene extends Phaser.Scene {
     items.push(this.focusFor(c, 0, 40, 210, 50, () => { t.worms = (t.worms % 4) + 1; this.rebuild(); }, (dir) => { t.worms = Math.max(1, Math.min(4, t.worms - dir)); sfx.click(); this.rebuild(); }));
     // difficulty (computer only)
     if (!t.human) {
-      c.add(txt(this, 70, 82, 'רמת קושי:', 17, '#3a2810', { weight: '800' }));
+      c.add(txt(this, 102, 84, 'רמת קושי:', 16, '#3a2810', { weight: '800' }));
       [0, 1, 2].forEach((lv) => {
-        const bx = 10 - (lv - 1) * -70; // RTL: קל on the right
-        const sx = -bx + 10;
-        const b = this.add.image(sx - 20, 84, canvasTex(this, `seg_${lv === t.diff ? 'on' : 'off'}_${t.id}`, 66, 30, (g) => {
-          g.fillStyle = lv === t.diff ? info.css : 'rgba(255,255,255,0.75)'; g.beginPath(); g.roundRect(1, 1, 64, 28, 8); g.fill();
+        const sx = 45 - lv * 64; // RTL: קל on the right
+        const b = this.add.image(sx - 20, 84, canvasTex(this, `seg2_${lv === t.diff ? 'on' : 'off'}_${t.id}`, 60, 30, (g) => {
+          g.fillStyle = lv === t.diff ? info.css : 'rgba(255,255,255,0.75)'; g.beginPath(); g.roundRect(1, 1, 58, 28, 8); g.fill();
           g.strokeStyle = info.css; g.lineWidth = 2; g.stroke();
         }));
         const l = txt(this, sx - 20, 84, DIFF_NAMES[lv], 16, lv === t.diff ? '#ffffff' : '#3a2810', { weight: '800' });
         b.setInteractive({ useHandCursor: true }).on('pointerdown', () => { t.diff = lv as Difficulty; sfx.click(); this.rebuild(); });
         c.add([b, l]);
       });
-      items.push(this.focusFor(c, -20, 84, 220, 34, () => { t.diff = ((t.diff + 1) % 3) as Difficulty; this.rebuild(); }, (dir) => { t.diff = Math.max(0, Math.min(2, t.diff - dir)) as Difficulty; sfx.click(); this.rebuild(); }));
+      items.push(this.focusFor(c, -39, 84, 200, 34, () => { t.diff = ((t.diff + 1) % 3) as Difficulty; this.rebuild(); }, (dir) => { t.diff = Math.max(0, Math.min(2, t.diff - dir)) as Difficulty; sfx.click(); this.rebuild(); }));
     }
     for (const f of items) this.nav.add(f);
   }

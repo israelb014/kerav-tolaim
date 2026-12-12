@@ -49,6 +49,9 @@ export class ChallengesScene extends Phaser.Scene {
     this.nav = new FocusNav();
     this.nav.onBack = () => fadeTo(this, 'Menu');
     const back = new Button(this, W - 100, 56, 140, 54, 'חזרה ›', () => fadeTo(this, 'Menu'), { style: 'cream', size: 22, nav: this.nav });
+    this.add.image(W / 2, H - 66, panelTex(this, 'navy', 900, 84, 20));
+    this.titleT = txt(this, W / 2, H - 84, '', 22, '#ffe08a', { weight: '900' });
+    this.goalT = txt(this, W / 2, H - 52, '', 20, '#ffffff', { weight: '700' });
     const cw = 270, ch = 130;
     CHALLENGES.forEach((c, i) => {
       const col = i % 4, row = Math.floor(i / 4);
@@ -82,9 +85,6 @@ export class ChallengesScene extends Phaser.Scene {
       this.tweens.add({ targets: cont, alpha: 1, y, duration: 300, delay: i * 30, ease: 'Back.Out' });
     });
     this.nav.add(back);
-    this.add.image(W / 2, H - 66, panelTex(this, 'navy', 900, 84, 20));
-    this.titleT = txt(this, W / 2, H - 84, '', 22, '#ffe08a', { weight: '900' });
-    this.goalT = txt(this, W / 2, H - 52, '', 20, '#ffffff', { weight: '700' });
     const firstOpen = CHALLENGES.findIndex((c) => !(save.stars[c.id] >= 3));
     this.nav.focus(Math.max(0, firstOpen), false);
     this.show(CHALLENGES[Math.max(0, firstOpen)]);

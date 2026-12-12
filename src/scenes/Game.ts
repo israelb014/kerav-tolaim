@@ -988,12 +988,16 @@ export class GameScene extends Phaser.Scene {
     const def = WEAPON_BY_ID[this.weapon];
     // active marker: bouncing arrow over the worm before it moves
     if (this.phase === 'play' && !this.fired && this.turnLeft > (this.challenge?.turnTime ?? settings.turnTime) - 2.2) {
-      const by = w.y - 92 * ls - Math.abs(Math.sin(this.time.now / 150)) * 10;
-      g.fillStyle(TEAM_INFO[w.team.id].color, 1).fillTriangle(w.x - 10 * ls, by, w.x + 10 * ls, by, w.x, by + 14 * ls);
-      g.lineStyle(2, 0xffffff).strokeTriangle(w.x - 10 * ls, by, w.x + 10 * ls, by, w.x, by + 14 * ls);
-    }
-    if (w.thinking) {
-      this.thinkT.setVisible(true).setPosition(w.x, w.y - 96 * ls).setScale(ls).setText('.'.repeat(1 + (Math.floor(this.time.now / 300) % 3)));
+      const by = w.y - 132 * ls - Math.abs(Math.sin(this.time.now / 150)) * 12 * ls;
+      const col = TEAM_INFO[w.team.id].color, k = ls;
+      const pts = [
+        { x: w.x - 7 * k, y: by }, { x: w.x + 7 * k, y: by }, { x: w.x + 7 * k, y: by + 16 * k },
+        { x: w.x + 17 * k, y: by + 16 * k }, { x: w.x, y: by + 34 * k }, { x: w.x - 17 * k, y: by + 16 * k },
+        { x: w.x - 7 * k, y: by + 16 * k },
+      ];
+      g.fillStyle(0x000000, 0.35).fillPoints(pts.map((p) => ({ x: p.x + 2 * k, y: p.y + 3 * k })), true);
+      g.fillStyle(col, 1).fillPoints(pts, true);
+      g.lineStyle(3 * k, 0xffffff, 1).strokePoints(pts, true);
     }
     if (this.fired && this.weapon !== 'rope') return;
     if (def.aim === 'target') {
