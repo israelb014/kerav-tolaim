@@ -1,0 +1,61 @@
+{
+  "name": "kerav-tolaim",
+  "version": "1.0.0",
+  "description": "קרב תולעים - משחק ארטילריה בתורות",
+  "author": "IB Fix",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "homepage": "https://israelb014.github.io/kerav-tolaim/",
+  "repository": { "type": "git", "url": "https://github.com/israelb014/kerav-tolaim.git" },
+  "scripts": {
+    "assets": "node scripts/process-assets.mjs",
+    "dev": "npm run assets && vite",
+    "build": "npm run assets && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4341",
+    "test": "node --test tests/build.test.mjs",
+    "electron:dev": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/haptics": "^6.0.3",
+    "@fontsource/rubik": "^5.1.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "phaser": "^3.90.0",
+    "sharp": "^0.33.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.21"
+  },
+  "build": {
+    "appId": "com.ibfix.keravtolaim",
+    "productName": "Kerav Tolaim",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "publish": [{ "provider": "github", "owner": "israelb014", "repo": "kerav-tolaim" }],
+    "win": { "target": ["nsis", "portable"], "icon": "build/icon.png" },
+    "nsis": {
+      "artifactName": "kerav-tolaim-${version}-setup.exe",
+      "shortcutName": "קרב תולעים",
+      "oneClick": true,
+      "perMachine": false
+    },
+    "portable": { "artifactName": "kerav-tolaim-${version}-portable.exe" },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "artifactName": "kerav-tolaim-${version}.AppImage",
+      "desktop": { "Name": "Kerav Tolaim" }
+    }
+  }
+}

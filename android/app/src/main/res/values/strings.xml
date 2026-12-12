@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">קרב תולעים</string>
+    <string name="title_activity_main">קרב תולעים</string>
+    <string name="package_name">com.ibfix.keravtolaim</string>
+    <string name="custom_url_scheme">com.ibfix.keravtolaim</string>
+</resources>

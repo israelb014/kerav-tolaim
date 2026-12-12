@@ -1,0 +1,6 @@
+{
+  "appId": "com.ibfix.keravtolaim",
+  "appName": "קרב תולעים",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0d2236", "allowMixedContent": false }
+}
