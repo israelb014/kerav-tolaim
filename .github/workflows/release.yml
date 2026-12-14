@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - uses: actions/upload-artifact@v4
-        with: { name: web, path: dist, if-no-files-found: error }
+        with: { name: web, path: dist, if-no-files-found: error, retention-days: 1 }
 
   android:
     name: Android APK
@@ -64,7 +64,7 @@ jobs:
           grep -q 'CN=IB Fix' certs.txt
           mkdir out && cp "$APK" "out/kerav-tolaim-${GITHUB_REF_NAME#v}.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: out/*, if-no-files-found: error }
+        with: { name: android, path: out/*, if-no-files-found: error, retention-days: 1 }
 
   linux:
     name: Linux AppImage
@@ -79,6 +79,7 @@ jobs:
       - run: npx electron-builder --linux --publish never
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: linux
           path: |
             release/*.AppImage
@@ -98,6 +99,7 @@ jobs:
       - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: windows
           path: |
             release/*-setup.exe
